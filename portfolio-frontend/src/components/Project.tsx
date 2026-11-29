@@ -56,8 +56,10 @@ function Project({
           <ReactMarkdown
             remarkPlugins={[remarkBreaks]}
             components={{
-              h3: ({ ...props }) => <h3 className="text-xl font-bold mt-1 mb-1" {...props} />,
-              ul: ({ ...props }) => <ul className="list-disc pl-6 space-y-1.5" {...props} />,
+              // Increase linebreak spacing
+              br: () => <span style={{ display: "block", marginBottom: "0.25rem" }} />,
+              h3: () => <h3 className="text-xl font-bold mt-1 mb-1" />,
+              ul: () => <ul className="list-disc pl-6 space-y-1.5" />,
             }}
           >
             {descriptionText}
