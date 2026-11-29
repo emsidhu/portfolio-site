@@ -20,6 +20,7 @@
     "@types/three": "^0.187.0",
     "animate.css": "^4.1.1",
     "axios": "^1.21.1",
+    "dompurify": "^3.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
