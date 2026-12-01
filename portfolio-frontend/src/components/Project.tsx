@@ -36,10 +36,12 @@ function Project({
             <h3 className="m-0 text-2xl font-bold">
               {project.title === null ? project.name : project.title}
             </h3>
-            {project.technologies &&
-              project.technologies.map((technology) => (
-                <TechPill key={technology} text={technology} />
-              ))}
+            <div>
+              {project.technologies &&
+                project.technologies.map((technology) => (
+                  <TechPill key={technology} text={technology} />
+                ))}
+            </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-2 text-3xl">
