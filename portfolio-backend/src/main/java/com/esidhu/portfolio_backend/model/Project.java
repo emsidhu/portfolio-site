@@ -27,16 +27,20 @@ public class Project {
   private Long id;
   private String name;
   private String owner;
+  private String title;
   @Column(columnDefinition = "TEXT")
   private String description;
   @Column(columnDefinition = "TEXT")
   private String descriptionOverride;
   private String featuredDescription;
   private LocalDate latestCommitDate;
-  private String title;
   private List<String> technologies;
   private String photoUrl;
+  @Column(columnDefinition = "TEXT")
+  private String photoAttribution;
   private String runUrl;
+  @Builder.Default
+  private Boolean showWholePhoto = false;
   @Builder.Default
   private Boolean isDownload = false;
   @Builder.Default

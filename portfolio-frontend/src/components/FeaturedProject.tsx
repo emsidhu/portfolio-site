@@ -8,7 +8,9 @@ function FeaturedProject({ project }: { project: ProjectData }) {
         <img
           src={project.photoUrl ?? undefined}
           alt="Project Image"
-          className="absolute inset-0 w-full h-full object-cover"
+          className={`absolute inset-0 w-full h-full bg-white ${
+            project.showWholePhoto ? "object-contain" : "object-cover"
+          }`}
         />
       </div>
       <div className="flex flex-col gap-1 rounded-b-3xl p-2 lg:px-1 lg:pb-0 text-gray-900 bg-linear-to-br from-purple-300 to-purple-400">
