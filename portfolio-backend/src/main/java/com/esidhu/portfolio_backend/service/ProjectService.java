@@ -63,10 +63,12 @@ public class ProjectService {
         "descriptionOverride",
         "title",
         "technologies",
+        "photoUrl",
+        "photoAttribution",
         "runUrl",
+        "showWholePhoto",
         "isDownload",
-        "isActive",
-        "photoUrl");
+        "isActive");
     updates.properties().forEach(property -> {
       String field = property.getKey();
       if (!editableFields.contains(field)) {
@@ -92,8 +94,14 @@ public class ProjectService {
     if (updates.has("photoUrl")) {
       project.setPhotoUrl(readNullableText(updates.get("photoUrl"), "photoUrl"));
     }
+    if (updates.has("photoAttribution")) {
+      project.setPhotoAttribution(readNullableText(updates.get("photoAttribution"), "photoAttribution"));
+    }
     if (updates.has("technologies")) {
       project.setTechnologies(readNullableTextList(updates.get("technologies"), "technologies"));
+    }
+    if (updates.has("showWholePhoto")) {
+      project.setShowWholePhoto(readBoolean(updates.get("showWholePhoto"), "showWholePhoto"));
     }
     if (updates.has("isDownload")) {
       project.setIsDownload(readBoolean(updates.get("isDownload"), "isDownload"));

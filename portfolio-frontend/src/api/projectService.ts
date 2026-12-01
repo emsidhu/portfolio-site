@@ -13,7 +13,9 @@ export interface Project {
   latestCommitDate: string | null;
   technologies: string[];
   photoUrl: string | null;
+  photoAttribution: string | null;
   runUrl: string | null;
+  showWholePhoto: boolean;
   isDownload: boolean;
   isActive: boolean;
   isFeatured: boolean;

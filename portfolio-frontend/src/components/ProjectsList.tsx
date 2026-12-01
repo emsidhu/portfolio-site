@@ -1,12 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type Dispatch, type SetStateAction } from "react";
 import Project from "./Project";
 import SectionHeader from "./SectionHeader";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PAGE_SIZE } from "../constants";
 import { activeProjectsQueryOptions } from "../api/queries";
 
-function ProjectsList() {
-  const [currentPage, setCurrentPage] = useState(0);
+interface ProjectsListProps {
+  currentPage?: number;
+  setCurrentPage: Dispatch<SetStateAction<number>>;
+}
+
+function ProjectsList({ currentPage = 0, setCurrentPage }: ProjectsListProps) {
   const projectsSectionRef = useRef<HTMLDivElement>(null);
   const scrollToBottomAfterLoad = useRef(false);
   const queryClient = useQueryClient();
@@ -47,7 +51,7 @@ function ProjectsList() {
         <div className="flex justify-center">
           <SectionHeader text="All Projects" />
         </div>
-        {/* For when I have more stuff in the list :) */}
+        {/* Filter for when I have more stuff to go in the list :) */}
         {/* <div className="flex items-center justify-end">
           <label htmlFor="technologies">Filter: </label>
           <select
